@@ -1,0 +1,65 @@
+---
+// Lógica del servidor (opcional)
+const servicios = [
+  { nombre: 'Cámaras IP', desc: 'Monitoreo 4K desde tu celular.' },
+  { nombre: 'Alarmas Garnet', desc: 'Tecnología nacional con aviso al móvil.' },
+  { nombre: 'Control de Acceso', desc: 'Biometría para edificios y empresas.' }
+];
+---
+
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Seguridad Pro Argentina | Instalaciones y Tecnología</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans">
+    <nav class="bg-blue-900 text-white p-4 flex justify-between items-center shadow-lg">
+        <h1 class="text-xl font-bold">SEGURIDAD PRO</h1>
+        <div class="space-x-4">
+            <a href="#servicios" class="hover:text-blue-200">Servicios</a>
+            <a href="#blog" class="hover:text-blue-200">Blog</a>
+            <a href="https://wa.me/54911XXXXXXXX" class="bg-green-600 px-4 py-2 rounded-full font-bold">WhatsApp</a>
+        </div>
+    </nav>
+
+    <header class="py-20 px-4 text-center bg-gradient-to-b from-blue-900 to-blue-700 text-white">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4">Protegé tu hogar y PyME con tecnología de punta</h2>
+        <p class="text-xl mb-8 text-blue-100">Expertos en cámaras Hikvision y alarmas Garnet en Buenos Aires.</p>
+        <a href="#cotizador" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-lg text-lg font-bold transition">Pedir Presupuesto Gratis</a>
+    </header>
+
+    <section id="servicios" class="max-w-6xl mx-auto py-16 px-4">
+        <h3 class="text-3xl font-bold text-center mb-12">Nuestros Servicios</h3>
+        <div class="grid md:grid-cols-3 gap-8">
+            {servicios.map(s => (
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-600">
+                    <h4 class="text-xl font-bold mb-2">{s.nombre}</h4>
+                    <p class="text-slate-600">{s.desc}</p>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <section id="cotizador" class="bg-slate-200 py-16 px-4">
+        <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-xl">
+            <h3 class="text-2xl font-bold mb-6 text-center">Cotizá tu instalación hoy</h3>
+            <form action="https://formspree.io/f/TU_ID_AQUI" method="POST" class="space-y-4">
+                <input type="text" name="nombre" placeholder="Tu Nombre" class="w-full p-3 border rounded-lg" required />
+                <input type="email" name="email" placeholder="Email de contacto" class="w-full p-3 border rounded-lg" required />
+                <select name="servicio" class="w-full p-3 border rounded-lg">
+                    <option>Cámaras Residenciales</option>
+                    <option>Alarma PyME</option>
+                    <option>Mantenimiento</option>
+                </select>
+                <textarea name="mensaje" placeholder="¿Cuántos ambientes querés cubrir?" class="w-full p-3 border rounded-lg"></textarea>
+                <button type="submit" class="w-full bg-blue-700 text-white p-4 rounded-lg font-bold hover:bg-blue-800 transition">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-10 text-center">
+        <p>© 2024 Seguridad Pro Argentina - Instalador Matriculado</p>
+    </footer>
+</body>
+</html>
